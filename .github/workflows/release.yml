@@ -36,17 +36,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: 📥 Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0  # 完整历史，用于生成 changelog
 
       - name: 🛠️ Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         with:
           version: 9
 
       - name: 🟢 Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 20
           cache: 'pnpm'
@@ -196,7 +196,7 @@ jobs:
             console.log('🌹 Discussion created:', discussion.data.html_url);
 
       - name: 📤 Upload changelog artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: changelog-${{ github.ref_name }}
           path: CHANGELOG-${{ github.ref_name }}.md
